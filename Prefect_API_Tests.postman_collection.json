@@ -1,0 +1,401 @@
+{
+  "info": {
+    "name": "AIMLCZG549 Prefect Cloud API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Set variables: base = PREFECT_API_URL (https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>), key = Prefect API key."
+  },
+  "item": [
+    {
+      "name": "1. Flows - filter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Body is JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flows/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flows",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5\n}"
+        },
+        "description": "Retrieve flow details"
+      }
+    },
+    {
+      "name": "2. Deployments - filter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Body is JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/deployments/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "deployments",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5\n}"
+        },
+        "description": "Retrieve deployment details incl. schedule"
+      }
+    },
+    {
+      "name": "3. Flow runs - filter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Body is JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flow_runs/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flow_runs",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5,\n  \"sort\": \"START_TIME_DESC\"\n}"
+        },
+        "description": "Latest flow runs and states"
+      }
+    },
+    {
+      "name": "4. Logs - filter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Body is JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/logs/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "logs",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 10,\n  \"sort\": \"TIMESTAMP_DESC\"\n}"
+        },
+        "description": "Run logs"
+      }
+    },
+    {
+      "name": "5. Artifacts - filter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Body is JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/artifacts/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "artifacts",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5\n}"
+        },
+        "description": "Summary statistics / feature importance artifacts"
+      }
+    },
+    {
+      "name": "6. Work pools - filter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Body is JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/work_pools/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "work_pools",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "ERR 401 - invalid API key",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer invalid-key-123"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flows/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flows",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "ERR 404 - unknown deployment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/deployments/00000000-0000-0000-0000-000000000000",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "deployments",
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ERR 422 - malformed body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flows/filter",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flows",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": \"abc\"\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>"
+    },
+    {
+      "key": "key",
+      "value": "<YOUR_API_KEY>"
+    }
+  ]
+}
