@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AIMLCZG549 Prefect Cloud API Tests",
+    "name": "Prefect Cloud API Tests",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Set variables: base = PREFECT_API_URL (https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>), key = Prefect API key."
   },

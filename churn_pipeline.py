@@ -1,5 +1,5 @@
 """
-AIMLCZG549 - API-driven Cloud Native Solutions - Assignment I
+API-driven Cloud Native Solutions - Assignment I
 Telco Customer Churn - Data pipeline orchestrated with Prefect Cloud
 
 Pipeline: ingest -> preprocess -> eda (+ feature importance)
@@ -24,8 +24,7 @@ from sklearn.preprocessing import MinMaxScaler
 
 # ---------------------------------------------------------------------------
 # CONFIG - public raw URL of the dataset
-# (or set the DATA_URL environment variable). Public IBM-hosted copy of the Kaggle dataset:
-# "Telco Customer Churn" - no download or upload needed, the URL below works as is.
+# Public IBM-hosted copy of the Kaggle dataset: "Telco Customer Churn" 
 # ---------------------------------------------------------------------------
 DATA_URL = os.getenv(
     "DATA_URL",
